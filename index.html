@@ -1,0 +1,828 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<title>Glow Beauty | Cosmetics Store\</title>
+
+\<style>
+\* {
+&#x20;   margin: 0;
+&#x20;   padding: 0;
+&#x20;   box-sizing: border-box;
+&#x20;   font-family: Arial, sans-serif;
+}
+
+html {
+&#x20;   scroll-behavior: smooth;
+}
+
+body {
+&#x20;   background: #fff9fb;
+&#x20;   color: #333;
+}
+
+.announcement {
+&#x20;   background: #9f315d;
+&#x20;   color: white;
+&#x20;   text-align: center;
+&#x20;   padding: 12px;
+&#x20;   letter-spacing: 1px;
+}
+
+header {
+&#x20;   background: white;
+&#x20;   padding: 22px 7%;
+&#x20;   display: flex;
+&#x20;   justify-content: space-between;
+&#x20;   align-items: center;
+&#x20;   box-shadow: 0 3px 12px #ddd;
+&#x20;   position: sticky;
+&#x20;   top: 0;
+&#x20;   z-index: 100;
+}
+
+.logo {
+&#x20;   color: #c2185b;
+&#x20;   font-size: 30px;
+&#x20;   font-weight: bold;
+}
+
+nav {
+&#x20;   display: flex;
+&#x20;   gap: 25px;
+}
+
+nav a {
+&#x20;   text-decoration: none;
+&#x20;   color: #333;
+&#x20;   font-weight: bold;
+}
+
+nav a\:hover {
+&#x20;   color: #e75480;
+}
+
+.cart {
+&#x20;   background: #e75480;
+&#x20;   color: white;
+&#x20;   padding: 12px 20px;
+&#x20;   border-radius: 25px;
+}
+
+.hero {
+&#x20;   min-height: 550px;
+&#x20;   background: linear-gradient(90deg, #f8d9e5, #fff0f5);
+&#x20;   display: flex;
+&#x20;   align-items: center;
+&#x20;   justify-content: space-around;
+&#x20;   padding: 60px 8%;
+&#x20;   gap: 35px;
+}
+
+.hero-content {
+&#x20;   max-width: 550px;
+}
+
+.hero h1 {
+&#x20;   font-size: 55px;
+&#x20;   color: #a52a58;
+&#x20;   margin-bottom: 20px;
+&#x20;   line-height: 1.2;
+}
+
+.hero p {
+&#x20;   font-size: 19px;
+&#x20;   line-height: 1.8;
+&#x20;   margin-bottom: 30px;
+}
+
+.btn {
+&#x20;   display: inline-block;
+&#x20;   background: #c2185b;
+&#x20;   color: white;
+&#x20;   padding: 15px 32px;
+&#x20;   border: none;
+&#x20;   border-radius: 30px;
+&#x20;   text-decoration: none;
+&#x20;   cursor: pointer;
+&#x20;   font-size: 15px;
+}
+
+.btn\:hover {
+&#x20;   background: #8e1747;
+}
+
+.hero img {
+&#x20;   width: 43%;
+&#x20;   max-height: 420px;
+&#x20;   object-fit: cover;
+&#x20;   border-radius: 25px;
+}
+
+.trust {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(4, 1fr);
+&#x20;   background: white;
+&#x20;   padding: 30px 5%;
+&#x20;   text-align: center;
+&#x20;   gap: 20px;
+}
+
+.trust div {
+&#x20;   font-size: 17px;
+&#x20;   font-weight: bold;
+&#x20;   color: #a52a58;
+}
+
+section {
+&#x20;   padding: 75px 8%;
+}
+
+.section-title {
+&#x20;   text-align: center;
+&#x20;   color: #a52a58;
+&#x20;   font-size: 35px;
+&#x20;   margin-bottom: 15px;
+}
+
+.subtitle {
+&#x20;   text-align: center;
+&#x20;   color: #777;
+&#x20;   margin-bottom: 45px;
+}
+
+.categories {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(3, 1fr);
+&#x20;   gap: 25px;
+}
+
+.category {
+&#x20;   background: white;
+&#x20;   border-radius: 18px;
+&#x20;   overflow: hidden;
+&#x20;   text-align: center;
+&#x20;   box-shadow: 0 5px 15px #eadde2;
+&#x20;   transition: .3s;
+}
+
+.category\:hover {
+&#x20;   transform: translateY(-8px);
+}
+
+.category img {
+&#x20;   width: 100%;
+&#x20;   height: 220px;
+&#x20;   object-fit: cover;
+}
+
+.category h3 {
+&#x20;   padding: 20px;
+&#x20;   color: #a52a58;
+}
+
+.products {
+&#x20;   background: #fff0f5;
+}
+
+.product-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(4, 1fr);
+&#x20;   gap: 25px;
+}
+
+.product-card {
+&#x20;   background: white;
+&#x20;   padding: 15px;
+&#x20;   border-radius: 18px;
+&#x20;   text-align: center;
+&#x20;   box-shadow: 0 5px 15px #eadde2;
+&#x20;   transition: .3s;
+}
+
+.product-card\:hover {
+&#x20;   transform: translateY(-7px);
+}
+
+.product-card img {
+&#x20;   width: 100%;
+&#x20;   height: 210px;
+&#x20;   object-fit: cover;
+&#x20;   border-radius: 12px;
+}
+
+.product-card h3 {
+&#x20;   margin: 15px 0 8px;
+}
+
+.rating {
+&#x20;   color: #e6a000;
+&#x20;   margin-bottom: 10px;
+}
+
+.price {
+&#x20;   color: #c2185b;
+&#x20;   font-size: 21px;
+&#x20;   font-weight: bold;
+&#x20;   margin-bottom: 15px;
+}
+
+.offer {
+&#x20;   background: linear-gradient(120deg, #9f315d, #e75480);
+&#x20;   color: white;
+&#x20;   text-align: center;
+&#x20;   padding: 80px 20px;
+}
+
+.offer h2 {
+&#x20;   font-size: 42px;
+&#x20;   margin-bottom: 20px;
+}
+
+.offer p {
+&#x20;   font-size: 19px;
+&#x20;   margin-bottom: 25px;
+}
+
+.offer .btn {
+&#x20;   background: white;
+&#x20;   color: #a52a58;
+}
+
+.bestsellers {
+&#x20;   background: white;
+}
+
+.beauty-tips {
+&#x20;   background: #fff0f5;
+}
+
+.tips-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(3, 1fr);
+&#x20;   gap: 25px;
+}
+
+.tip {
+&#x20;   background: white;
+&#x20;   border-radius: 15px;
+&#x20;   overflow: hidden;
+&#x20;   box-shadow: 0 4px 12px #eadde2;
+}
+
+.tip img {
+&#x20;   width: 100%;
+&#x20;   height: 230px;
+&#x20;   object-fit: cover;
+}
+
+.tip-content {
+&#x20;   padding: 22px;
+}
+
+.tip h3 {
+&#x20;   color: #a52a58;
+&#x20;   margin-bottom: 12px;
+}
+
+.tip p {
+&#x20;   line-height: 1.7;
+&#x20;   color: #666;
+}
+
+.reviews {
+&#x20;   background: white;
+}
+
+.review-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(3, 1fr);
+&#x20;   gap: 25px;
+}
+
+.review {
+&#x20;   background: #fff0f5;
+&#x20;   padding: 30px;
+&#x20;   border-radius: 18px;
+&#x20;   line-height: 1.8;
+}
+
+.review h3 {
+&#x20;   color: #a52a58;
+&#x20;   margin-top: 15px;
+}
+
+.newsletter {
+&#x20;   background: #f8d9e5;
+&#x20;   text-align: center;
+}
+
+.newsletter h2 {
+&#x20;   font-size: 35px;
+&#x20;   color: #a52a58;
+&#x20;   margin-bottom: 15px;
+}
+
+.newsletter p {
+&#x20;   margin-bottom: 25px;
+}
+
+.newsletter input {
+&#x20;   padding: 15px;
+&#x20;   width: 300px;
+&#x20;   max-width: 90%;
+&#x20;   border: 1px solid #ddd;
+&#x20;   border-radius: 25px;
+&#x20;   outline: none;
+}
+
+.faq {
+&#x20;   background: white;
+}
+
+.faq-item {
+&#x20;   max-width: 800px;
+&#x20;   margin: 15px auto;
+&#x20;   padding: 20px;
+&#x20;   background: #fff0f5;
+&#x20;   border-radius: 12px;
+}
+
+.faq-item h3 {
+&#x20;   color: #a52a58;
+&#x20;   margin-bottom: 10px;
+}
+
+footer {
+&#x20;   background: #70213f;
+&#x20;   color: white;
+&#x20;   padding: 55px 8% 20px;
+}
+
+.footer-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(4, 1fr);
+&#x20;   gap: 30px;
+&#x20;   margin-bottom: 35px;
+}
+
+footer h3 {
+&#x20;   margin-bottom: 18px;
+}
+
+footer p, footer a {
+&#x20;   color: #f6dce7;
+&#x20;   text-decoration: none;
+&#x20;   line-height: 2;
+}
+
+footer a {
+&#x20;   display: block;
+}
+
+.copyright {
+&#x20;   border-top: 1px solid #a45b78;
+&#x20;   padding-top: 20px;
+&#x20;   text-align: center;
+}
+
+@media(max-width: 900px) {
+&#x20;   .product-grid {
+&#x20;       grid-template-columns: repeat(2, 1fr);
+&#x20;   }
+
+&#x20;   .hero h1 {
+&#x20;       font-size: 40px;
+&#x20;   }
+
+&#x20;   .footer-grid {
+&#x20;       grid-template-columns: repeat(2, 1fr);
+&#x20;   }
+}
+
+@media(max-width: 600px) {
+&#x20;   header {
+&#x20;       flex-direction: column;
+&#x20;       gap: 18px;
+&#x20;   }
+
+&#x20;   nav {
+&#x20;       flex-wrap: wrap;
+&#x20;       justify-content: center;
+&#x20;       gap: 15px;
+&#x20;   }
+
+&#x20;   .hero {
+&#x20;       flex-direction: column;
+&#x20;       text-align: center;
+&#x20;   }
+
+&#x20;   .hero img {
+&#x20;       width: 100%;
+&#x20;   }
+
+&#x20;   .hero h1 {
+&#x20;       font-size: 35px;
+&#x20;   }
+
+&#x20;   .categories,
+&#x20;   .tips-grid,
+&#x20;   .review-grid {
+&#x20;       grid-template-columns: 1fr;
+&#x20;   }
+
+&#x20;   .product-grid {
+&#x20;       grid-template-columns: 1fr;
+&#x20;   }
+
+&#x20;   .trust {
+&#x20;       grid-template-columns: repeat(2, 1fr);
+&#x20;   }
+
+&#x20;   .footer-grid {
+&#x20;       grid-template-columns: 1fr;
+&#x20;   }
+
+&#x20;   .offer h2 {
+&#x20;       font-size: 30px;
+&#x20;   }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<div class="announcement">
+&#x20;   ✨ Welcome to Glow Beauty – Discover Your Beauty ✨
+\</div>
+
+\<header>
+&#x20;   \<div class="logo">Glow Beauty.\</div>
+
+```
+<nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#bestsellers">Best Sellers</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="cart">🛍️ Cart: <span id="cartCount">0</span></div>
+```
+
+\</header>
+
+\<main>
+
+\<section class="hero" id="home">
+&#x20;   \<div class="hero-content">
+&#x20;       \<h1>Beauty That Makes You Glow!\</h1>
+
+```
+    <p>
+        Explore our beautiful collection of makeup, skincare,
+        fragrances and beauty essentials. Find your favourite
+        products and celebrate your unique beauty.
+    </p>
+
+    <a href="#products" class="btn">Explore Collection →</a>
+</div>
+
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900"
+     alt="Beauty collection">
+```
+
+\</section>
+
+\<div class="trust">
+&#x20;   \<div>🚚 Easy Shopping\</div>
+&#x20;   \<div>💗 Quality Products\</div>
+&#x20;   \<div>✨ New Collections\</div>
+&#x20;   \<div>📦 Order Support\</div>
+\</div>
+
+\<section id="categories">
+&#x20;   \<h2 class="section-title">Shop By Category\</h2>
+&#x20;   \<p class="subtitle">Find everything you need for your beauty routine.\</p>
+
+```
+<div class="categories">
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500">
+        <h3>Lipsticks & Lip Care</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500">
+        <h3>Skincare</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500">
+        <h3>Makeup Essentials</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500">
+        <h3>Fragrances</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?w=500">
+        <h3>Beauty Accessories</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500">
+        <h3>Face Care</h3>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<section class="products" id="products">
+&#x20;   \<h2 class="section-title">Our Products\</h2>
+&#x20;   \<p class="subtitle">Explore our beauty collection and choose your favourites.\</p>
+
+```
+<div class="product-grid">
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500">
+        <h3>Matte Lipstick</h3>
+        <div class="rating">★★★★★</div>
+        <p class="price">₹299</p>
+        <button class="btn" onclick="addCart('Matte Lipstick')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500">
+        <h3>Makeup Kit</h3>
+        <div class="rating">★★★★★</div>
+        <p class="price">₹599</p>
+        <button class="btn" onclick="addCart('Makeup Kit')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500">
+        <h3>Face Moisturizer</h3>
+        <div class="rating">★★★★☆</div>
+        <p class="price">₹399</p>
+        <button class="btn" onclick="addCart('Face Moisturizer')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500">
+        <h3>Luxury Perfume</h3>
+        <div class="rating">★★★★★</div>
+        <p class="price">₹799</p>
+        <button class="btn" onclick="addCart('Luxury Perfume')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500">
+        <h3>Face Care Cream</h3>
+        <div class="rating">★★★★☆</div>
+        <p class="price">₹349</p>
+        <button class="btn" onclick="addCart('Face Care Cream')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500">
+        <h3>Beauty Essentials</h3>
+        <div class="rating">★★★★★</div>
+        <p class="price">₹499</p>
+        <button class="btn" onclick="addCart('Beauty Essentials')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=500">
+        <h3>Skincare Set</h3>
+        <div class="rating">★★★★☆</div>
+        <p class="price">₹699</p>
+        <button class="btn" onclick="addCart('Skincare Set')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1591375275624-4e5f2b0d0c1d?w=500">
+        <h3>Beauty Collection</h3>
+        <div class="rating">★★★★★</div>
+        <p class="price">₹449</p>
+        <button class="btn" onclick="addCart('Beauty Collection')">Add to Cart</button>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<section class="offer">
+&#x20;   \<h2>Special Beauty Collection!\</h2>
+&#x20;   \<p>Discover your favourite beauty essentials in one place.\</p>
+&#x20;   \<a href="#products" class="btn">Shop Collection\</a>
+\</section>
+
+\<section class="bestsellers" id="bestsellers">
+&#x20;   \<h2 class="section-title">Best Sellers\</h2>
+&#x20;   \<p class="subtitle">Explore some of our featured beauty products.\</p>
+
+```
+<div class="product-grid">
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500">
+        <h3>Classic Lipstick</h3>
+        <p class="price">₹299</p>
+        <button class="btn" onclick="addCart('Classic Lipstick')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500">
+        <h3>Daily Skincare</h3>
+        <p class="price">₹399</p>
+        <button class="btn" onclick="addCart('Daily Skincare')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500">
+        <h3>Signature Perfume</h3>
+        <p class="price">₹799</p>
+        <button class="btn" onclick="addCart('Signature Perfume')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500">
+        <h3>Makeup Essentials</h3>
+        <p class="price">₹599</p>
+        <button class="btn" onclick="addCart('Makeup Essentials')">Add to Cart</button>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<section class="beauty-tips" id="about">
+&#x20;   \<h2 class="section-title">Beauty & Skincare Corner\</h2>
+&#x20;   \<p class="subtitle">Simple ideas for your everyday beauty routine.\</p>
+
+```
+<div class="tips-grid">
+
+    <div class="tip">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500">
+        <div class="tip-content">
+            <h3>Daily Skincare Routine</h3>
+            <p>Build a simple skincare routine with gentle cleansing, moisturizing and sun protection.</p>
+        </div>
+    </div>
+
+    <div class="tip">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500">
+        <div class="tip-content">
+            <h3>Makeup Essentials</h3>
+            <p>Explore everyday makeup products and create looks that express your personality.</p>
+        </div>
+    </div>
+
+    <div class="tip">
+        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500">
+        <div class="tip-content">
+            <h3>Beauty Care</h3>
+            <p>Discover beauty products and learn how to make them part of your daily routine.</p>
+        </div>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<section class="reviews">
+&#x20;   \<h2 class="section-title">Customer Reviews\</h2>
+&#x20;   \<p class="subtitle">What customers think about our collection.\</p>
+
+```
+<div class="review-grid">
+
+    <div class="review">
+        <div class="rating">★★★★★</div>
+        <p>"Beautiful collection and lovely product presentation. I enjoyed exploring the store!"</p>
+        <h3>— Happy Customer</h3>
+    </div>
+
+    <div class="review">
+        <div class="rating">★★★★★</div>
+        <p>"The website is easy to use and has many interesting beauty products."</p>
+        <h3>— Beauty Lover</h3>
+    </div>
+
+    <div class="review">
+        <div class="rating">★★★★★</div>
+        <p>"Loved the product collection and beautiful shopping experience."</p>
+        <h3>— Glow Customer</h3>
+    </div>
+
+</div>
+```
+
+\</section>
+
+\<section class="newsletter">
+&#x20;   \<h2>Join Our Beauty Community!\</h2>
+&#x20;   \<p>Subscribe to receive beauty updates and new collection announcements.\</p>
+
+```
+<input type="email" id="email" placeholder="Enter your email address">
+<button class="btn" onclick="subscribe()">Subscribe</button>
+```
+
+\</section>
+
+\<section class="faq">
+&#x20;   \<h2 class="section-title">Frequently Asked Questions\</h2>
+
+```
+<div class="faq-item">
+    <h3>1. What products are available?</h3>
+    <p>We showcase makeup, skincare, fragrances and beauty accessories.</p>
+</div>
+
+<div class="faq-item">
+    <h3>2. How can I select a product?</h3>
+    <p>Browse the collection and click the Add to Cart button.</p>
+</div>
+
+<div class="faq-item">
+    <h3>3. Can I contact customer support?</h3>
+    <p>Yes. You can contact us using the details in the Contact section.</p>
+</div>
+
+<div class="faq-item">
+    <h3>4. Are new products added?</h3>
+    <p>Our website includes a section to showcase new collections.</p>
+</div>
+```
+
+\</section>
+
+\<section class="newsletter" id="contact">
+&#x20;   \<h2>Get In Touch\</h2>
+&#x20;   \<p>Have questions? We would love to hear from you!\</p>
+&#x20;   \<p>Email: glowbeauty\@example.com\</p>
+&#x20;   \<p>Phone: +91 98765 43210\</p>
+\</section>
+
+\</main>
+
+\<footer>     \<div class="footer-grid">
+
+```
+    <div>
+        <h3>Glow Beauty</h3>
+        <p>Your beauty, your style, your confidence.</p>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+    </div>
+
+    <div>
+        <h3>Customer Care</h3>
+        <a href="#contact">Contact Us</a>
+        <a href="#contact">Support</a>
+        <a href="#contact">Help Center</a>
+    </div>
+
+    <div>
+        <h3>Follow Us</h3>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Pinterest</a>
+    </div>
+
+</div>
+
+<div class="copyright">
+    <p>© 2026 Glow Beauty. All Rights Reserved.</p>
+    <p>Designed with Love 💗</p>
+</div>
+```
+
+\</footer>
+
+\<script> let cartCount = 0;  function addCart(product) {     cartCount++;     document.getElementById("cartCount").innerText = cartCount;     alert(product + " added to your cart!"); }  function subscribe() {     let email = document.getElementById("email").value;      if (email === "") {         alert("Please enter your email address!");     } else if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {         alert("Please enter a valid email address!");     } else {         alert("Thank you for subscribing to Glow Beauty!");         document.getElementById("email").value = "";     } } \</script>
+
+\</body> \</html>
